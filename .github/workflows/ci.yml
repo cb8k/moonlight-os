@@ -8,4 +8,4 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - name: Host unit tests
         working-directory: firmware
-        run: ./scripts/test-host.sh
+        run: bash ./scripts/test-host.sh
