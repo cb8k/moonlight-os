@@ -1,0 +1,116 @@
+{
+  "font_family": "Noto Sans SC",
+  "weight": 400,
+  "license": "SIL Open Font License 1.1",
+  "google_fonts_api_version": "v41",
+  "chunk_size": 500,
+  "glyph_count": 7447,
+  "characters_sha256": "f3a5e20b5c04115b49ee593583eb676b526f4884591757f3eb18baa223cacbf6",
+  "chunks": [
+    {
+      "file": "chunk-000-fe6927051dd9.ttf",
+      "glyph_count": 500,
+      "characters_sha256": "fe6927051dd9eb745d665800dd6112962bb9656e8efaada88de9b4333885f71c",
+      "font_sha256": "3754fa6245d63d95fe1ff0afcdc69e8f2b78085182ddc4eb64fa436d31159abc",
+      "font_bytes": 118300
+    },
+    {
+      "file": "chunk-001-620827c5a748.ttf",
+      "glyph_count": 500,
+      "characters_sha256": "620827c5a7480f287820e53eb31fa152b76483fecc42e2e505e4b2cca5ca0c47",
+      "font_sha256": "ab7687120bd76c8cab47513e1205dad0c1d7d278b1a4776f56886d78a7eedf6f",
+      "font_bytes": 118756
+    },
+    {
+      "file": "chunk-002-8b158690694e.ttf",
+      "glyph_count": 500,
+      "characters_sha256": "8b158690694ed6d4699b1ba3198454890ee21b1fd02d5cec54efd075c2ca1df3",
+      "font_sha256": "1dc4965fb39e08b59dde09a2a8e96d49fa92cca7502bdf577b27f54cbb0c5856",
+      "font_bytes": 121932
+    },
+    {
+      "file": "chunk-003-76f66d8ee990.ttf",
+      "glyph_count": 500,
+      "characters_sha256": "76f66d8ee99099c8737c590e8dc20e80139c9171253484dfe73929a91baecc75",
+      "font_sha256": "c21b55bf8ed52b86ac611b53aefb8d8bad7a240ae7560b25ccc9d711653dfeec",
+      "font_bytes": 141104
+    },
+    {
+      "file": "chunk-004-6ea22efac96d.ttf",
+      "glyph_count": 500,
+      "characters_sha256": "6ea22efac96d03cbe0710367aae5d5c330d7d7eafe5bbf9832206702f57f9388",
+      "font_sha256": "c2d47ab70a1a7c3b827d275dd55a94bb08c9a6010343c14f331fd7442b22b97f",
+      "font_bytes": 140840
+    },
+    {
+      "file": "chunk-005-30b6171f282b.ttf",
+      "glyph_count": 500,
+      "characters_sha256": "30b6171f282bcb77f26ad4ce1c78740e913093bac53239333379d95b4647777d",
+      "font_sha256": "0fff8437be601d22e6480822d29820150263dd06e25757d2989a7334899cdd7f",
+      "font_bytes": 153844
+    },
+    {
+      "file": "chunk-006-fe6830e28fce.ttf",
+      "glyph_count": 500,
+      "characters_sha256": "fe6830e28fce9f55bf2ad01531c641391797923d9ac6cecfdb037dba1464db05",
+      "font_sha256": "4774ced548395137c8df325c30c430578140d71db872781e38c88f36bfbba3c6",
+      "font_bytes": 153756
+    },
+    {
+      "file": "chunk-007-c8774361a7c2.ttf",
+      "glyph_count": 500,
+      "characters_sha256": "c8774361a7c2b117bece4f3c7e1123b665401cc8292820be49913db018e837e6",
+      "font_sha256": "4abe48c5696542c677d264ef2223dc8efc8ad5484b5af044ef03eaba578f0187",
+      "font_bytes": 172516
+    },
+    {
+      "file": "chunk-008-bdd3bb898308.ttf",
+      "glyph_count": 500,
+      "characters_sha256": "bdd3bb8983083200f32375938528a093e7633f6f2945796d3b4e1745f716a303",
+      "font_sha256": "cd6b4a3c5afd655db9f18a951bab7e7b72c97598771353dc276347b4d5a24876",
+      "font_bytes": 154348
+    },
+    {
+      "file": "chunk-009-ef56a92f617e.ttf",
+      "glyph_count": 500,
+      "characters_sha256": "ef56a92f617e8ed221a83d7ca38d5906e759cfc55b9dac66512e5c2399cfb9c0",
+      "font_sha256": "7b5e23824851b0e3a85282ff9016b3a87be7148229ca4482dd28141829068f53",
+      "font_bytes": 188664
+    },
+    {
+      "file": "chunk-010-52c34c50c92d.ttf",
+      "glyph_count": 500,
+      "characters_sha256": "52c34c50c92d9bd344f1cef397cbc93fa777e5ca9e813eaf29bc06eadb963617",
+      "font_sha256": "876e31ba02f45438409b573fb755a3fafb26efe870cdd935c9a979dd62c493b2",
+      "font_bytes": 145036
+    },
+    {
+      "file": "chunk-011-d7c1c5112ed6.ttf",
+      "glyph_count": 500,
+      "characters_sha256": "d7c1c5112ed6ca42446ed44eb1b8e2cf9fb41b4c5bcd46bdc6b5243dc620df1a",
+      "font_sha256": "165b53c182b1fba842fec496d23fa622bb8872626c3f77cf83bba164f549c141",
+      "font_bytes": 172988
+    },
+    {
+      "file": "chunk-012-7199d9eb2d4a.ttf",
+      "glyph_count": 500,
+      "characters_sha256": "7199d9eb2d4a342617d4e9c7e6e3f7f1a23e3b58c033847f28e6bfb1ab1e735f",
+      "font_sha256": "62d4c698e713df9728bf8d718d28cc46cdfbe208257a4f0e3929eb7eb467509e",
+      "font_bytes": 172864
+    },
+    {
+      "file": "chunk-013-d060dcd085b8.ttf",
+      "glyph_count": 500,
+      "characters_sha256": "d060dcd085b8815e2d5108e72d6d22a444e8a385172cffb8d68b14116b321817",
+      "font_sha256": "43e867c41a3fd80d5af1459a19512ab772d9c6034ae99d496b0d6c74bd6faa96",
+      "font_bytes": 171504
+    },
+    {
+      "file": "chunk-014-69f83669b8de.ttf",
+      "glyph_count": 447,
+      "characters_sha256": "69f83669b8def7c3bf64cdf3bc2fe804ddc460cb9c5d6fc79107a4b2b41b25a8",
+      "font_sha256": "f5c8ee13ed11082db3ef5044f48e9f909bae58c57062914c92c59745a944eb51",
+      "font_bytes": 157904
+    }
+  ]
+}

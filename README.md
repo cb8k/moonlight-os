@@ -13,10 +13,25 @@
 
 ## 固件代码
 `firmware/` 目录为固件源码，基于开源项目 [aimindseye/rustmix-wave](https://github.com/aimindseye/rustmix-wave)（MIT）本地修改：中文界面、语音入口、网络配网等。
-注：大体积字体资源文件与 main.rs / reader.rs 暂未纳入，后续补齐。
+`src/main.rs`、`src/reader.rs` 与字体点阵资产（`src/app/typography/`、`src/app/reader_*_assets.rs`）已补齐；字体来源与许可证见 `firmware/docs/licenses/FONT_NOTICES.md`。
+注：CJK 点阵二进制 `firmware/src/app/typography/cjk_32.bin`、`cjk_40.bin` 与示例休眠图 `firmware/examples/sd-card/RUSTMIX/SLEEP/SLEEP.BMP` 为二进制文件，待补传；补传前固件还不能完整编译（`cjk_assets.rs` 通过 `include_bytes!` 引用这两个 .bin）。
+
+## 构建
+需要 Espressif Rust 工具链（`rust-toolchain.toml` 指定 `esp` channel，目标 `xtensa-esp32s3-espidf`）与 ESP-IDF 5.5.3。
+
+```bash
+cd firmware
+# 主机侧单元测试（stable 工具链）
+./scripts/test-host.sh
+# 固件构建（需先 source ESP-IDF 的 export.sh，并设置 IDF_PATH）
+export IDF_PATH="$HOME/esp/esp-idf-v5.5.3"
+./scripts/build-moonlight-m0.sh
+```
+
+`build-moonlight-m0.sh` 要求两个私有输入文件（放在仓库外，通过环境变量传入）：`MOONLIGHT_WIFI_CONFIG`（Wi-Fi 配置）和 `MOONLIGHT_SLEEP_BMP`（800x480 1-bpp 休眠图）。SD 卡示例配置见 `firmware/examples/sd-card/`。
 
 ## 文档
 - [项目状态](docs/project-status-01.md)：阶段结果、产物与恢复位置
 
 ## 许可证
-MIT
+MIT（字体资产为 SIL OFL 1.1 等，见 `firmware/docs/licenses/`）

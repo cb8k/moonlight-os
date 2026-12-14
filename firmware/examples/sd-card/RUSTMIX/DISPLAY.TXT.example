@@ -1,0 +1,6 @@
+# Moonlight OS appearance
+theme=paper
+font_family=inter
+font_pack=builtin
+font_size=large
+home_layout=dashboard
