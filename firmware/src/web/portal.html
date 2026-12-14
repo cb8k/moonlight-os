@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta id="themeColor" name="theme-color" content="#f2f4ef">
+<title>月见 · 手机管理</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#18251f;background:#f2f4ef}*{box-sizing:border-box}body{max-width:720px;margin:auto;padding:22px 16px 60px}h1{font-size:30px;margin:12px 0}h2{font-size:21px}p{line-height:1.6;color:#526158}section{background:white;padding:20px;border:1px solid #dce3da;border-radius:16px;margin:16px 0}button,input,select,textarea{font:inherit;padding:12px;border-radius:9px;border:1px solid #b9c6bb;max-width:100%}input,textarea{width:100%;margin:6px 0}button{background:#244b39;color:white;cursor:pointer;margin:5px 3px 5px 0;min-height:46px}button:disabled{opacity:.5}button.secondary{background:white;color:#244b39}nav{display:flex;gap:6px;overflow-x:auto}nav button{flex:0 0 auto;min-width:88px}canvas{display:block;width:min(100%,288px);height:auto;margin:16px auto;border:1px solid #bcc6ba}label{display:block;margin:12px 0}#status{position:sticky;top:0;background:#e2ecdf;padding:12px;border-radius:10px;white-space:pre-wrap;z-index:2}pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}article{padding:12px 0;border-bottom:1px solid #e4e9e1}.muted{font-size:14px;color:#637167}.hidden{display:none}.row{display:flex;gap:8px;align-items:center}.row>*{min-width:0;flex:1}a{color:#244b39}
+:focus-visible{outline:3px solid #52744e;outline-offset:3px}nav button[aria-pressed="false"]{background:white;color:#244b39}button[aria-busy="true"]{cursor:wait}canvas[hidden]{display:none}.muted{line-height:1.6}@media(max-width:420px){section{padding:16px}nav button{padding:12px 6px;min-width:0}}
+:root{--night-bg:#151c21;--night-surface:#20292f;--night-raised:#293338;--night-line:#3a4548;--night-text:#f1eee6;--night-muted:#b7bbb4;--night-dim:#929a98;--moon-gold:#d6bd83;--moon-gold-deep:#302a20}
+html.assistant-mode{background:var(--night-bg);color-scheme:dark}
+body.assistant-mode{width:100%;max-width:720px;min-height:100vh;min-height:100dvh;margin:0 auto;padding:0;background:var(--night-bg);color:var(--night-text);overscroll-behavior-y:contain}
+body.assistant-mode>h1,body.assistant-mode>p,body.assistant-mode>#status,body.assistant-mode>section:not(#chat),body.assistant-mode>nav{display:none}
+.assistant-shell{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:0;width:100%;min-height:100vh;min-height:100dvh;margin:0;padding:max(12px,env(safe-area-inset-top)) 18px max(10px,env(safe-area-inset-bottom));overflow:hidden;border:0;border-radius:0;background:var(--night-bg);color:var(--night-text);font-family:"PingFang SC","Noto Sans CJK SC",system-ui,sans-serif}
+.assistant-shell.hidden{display:none}
+body.assistant-mode>#chat{display:grid}
+.assistant-topbar{display:grid;grid-template-columns:42px minmax(0,1fr) 42px auto;align-items:center;gap:8px;padding:2px 0 15px;border-bottom:1px solid var(--night-line)}
+.assistant-shell button{margin:0;min-height:42px;border-radius:12px;font-weight:400}
+.assistant-shell button:disabled{opacity:.58;cursor:not-allowed}
+.assistant-icon,.assistant-connect,.assistant-new{display:grid;place-items:center;padding:8px;background:transparent;color:var(--night-text);border:1px solid var(--night-line)}
+.assistant-icon{width:42px;height:42px;padding:0;border-radius:50%!important}
+.assistant-icon svg,.assistant-send svg,.voice-unavailable svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.assistant-identity{display:flex;align-items:center;gap:10px;min-width:0}
+.assistant-mark{display:grid;place-items:center;width:38px;height:38px;border:1px solid #675d49;border-radius:50%;color:var(--moon-gold)}
+.assistant-mark svg{width:20px;height:20px;fill:currentColor}
+.assistant-identity h2{margin:0;color:var(--night-text);font-size:1.0625rem;font-weight:500;line-height:1.25}
+.assistant-identity p{margin:3px 0 0;color:var(--night-muted);font-size:.75rem;line-height:1.3}
+.assistant-connect,.assistant-new{min-height:38px!important;padding:6px 9px!important;color:var(--night-muted)!important;font-size:.78rem}
+.assistant-new{white-space:nowrap}
+.assistant-thread{display:flex;min-height:0;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;scrollbar-color:var(--night-line) transparent}
+.assistant-welcome{display:flex;min-height:340px;flex:1;flex-direction:column;align-items:center;justify-content:center;padding:22px 4px 26px;text-align:center}
+.moon-stage{position:relative;display:grid;width:104px;height:104px;place-items:center;margin:0 auto 24px}
+.moon-orbit{position:absolute;inset:0;border:1px solid #46504e;border-radius:50%}
+.moon-orbit-inner{inset:10px;border-color:#343e40}
+.moon-core{position:relative;width:42px;height:42px;overflow:hidden;border-radius:50%;background:var(--moon-gold)}
+.moon-core:after{position:absolute;top:-5px;left:13px;width:40px;height:40px;border-radius:50%;background:var(--night-bg);content:""}
+.assistant-eyebrow{margin:0 0 12px;color:var(--moon-gold);font-size:.72rem;letter-spacing:.14em}
+.assistant-welcome h3{margin:0;color:var(--night-text);font-size:1.5rem;font-weight:400;line-height:1.45}
+.assistant-welcome>p:not(.assistant-eyebrow){max-width:28ch;margin:10px 0 0;color:var(--night-muted);font-size:.94rem;line-height:1.75}
+.voice-state{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:8px 12px;border:1px solid var(--night-line);border-radius:999px;color:var(--night-muted);font-size:.78rem}
+.voice-state-dot{width:7px;height:7px;border-radius:50%;background:var(--moon-gold)}
+.conversation{display:flex;flex-direction:column;gap:18px;padding:4px 0 24px}
+.chat-message{display:flex;max-width:92%;flex-direction:column;gap:5px;margin:0;padding:0;border:0}
+.chat-message.user{align-self:flex-end;align-items:flex-end}
+.chat-message.assistant{align-self:flex-start;align-items:flex-start}
+.chat-message-label{padding:0 5px;color:var(--night-dim);font-size:.72rem;line-height:1.4}
+.chat-message-content{padding:12px 15px;border:1px solid var(--night-line);border-radius:18px;background:var(--night-surface);color:var(--night-text);font-size:.98rem;font-weight:400;line-height:1.75;overflow-wrap:anywhere;white-space:pre-wrap}
+.chat-message.user .chat-message-content{border-color:#5b513d;background:#302c25}
+.chat-message.pending .chat-message-content{color:var(--night-muted)}
+.assistant-composer{padding-top:12px;border-top:1px solid var(--night-line)}
+.assistant-status{min-height:1.5em;margin:0 4px 8px;color:var(--night-muted);font-size:.8rem;line-height:1.5;overflow-wrap:anywhere}
+.voice-notice{display:flex;align-items:center;gap:8px;margin:0 4px 10px;color:var(--night-dim);font-size:.76rem;line-height:1.5}
+.voice-notice svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.composer-row{display:grid;grid-template-columns:42px minmax(0,1fr) 46px;align-items:end;gap:8px;padding:6px;border:1px solid var(--night-line);border-radius:24px;background:var(--night-surface)}
+.voice-unavailable{display:grid;width:42px;height:42px;place-items:center;padding:0!important;border:0!important;border-radius:50%!important;background:transparent!important;color:var(--night-muted)!important}
+.composer-row textarea{width:100%;min-height:42px;max-height:132px;resize:none;margin:0;padding:11px 4px;border:0;border-radius:0;outline:none;background:transparent;color:var(--night-text);font-size:1rem;line-height:1.45}
+.composer-row textarea::placeholder{color:#aab0ad;opacity:1}
+.composer-row textarea:focus-visible{outline:0}
+.composer-row:focus-within{border-color:#8d7a55;outline:2px solid #8d7a55;outline-offset:2px}
+.assistant-send{display:grid;width:46px;height:46px;place-items:center;padding:0!important;border:0!important;border-radius:50%!important;background:var(--moon-gold)!important;color:#25251f!important}
+.assistant-send:disabled{background:#655f51!important;color:#d0c7b4!important}
+.assistant-footnote{margin:8px 4px 0;color:var(--night-dim);font-size:.72rem;line-height:1.5}
+.assistant-save{display:block;width:100%;margin-top:8px!important;background:transparent!important;color:var(--moon-gold)!important;border:1px solid var(--night-line)!important}
+.assistant-save:disabled{display:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:360px){.assistant-shell{padding-right:12px;padding-left:12px}.assistant-topbar{grid-template-columns:38px minmax(0,1fr) 38px auto;gap:6px}.assistant-icon{width:38px;height:38px}.assistant-mark{width:34px;height:34px}.assistant-connect,.assistant-new{padding-right:7px!important;padding-left:7px!important;font-size:.72rem}}
+@media(max-height:700px){.assistant-welcome{min-height:260px}.moon-stage{width:78px;height:78px;margin-bottom:16px}.moon-core{width:34px;height:34px}.moon-core:after{left:10px;width:33px;height:33px}}
+@media(prefers-reduced-motion:no-preference){.chat-message{animation:message-arrive 220ms cubic-bezier(.25,1,.5,1) both}.assistant-thread.is-thinking .moon-core{animation:moon-breathe 2.4s ease-in-out infinite}}
+@keyframes message-arrive{from{transform:translateY(5px);opacity:.5}to{transform:translateY(0);opacity:1}}
+@keyframes moon-breathe{50%{transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.assistant-shell *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+<h1>月见</h1><p>手机选图、设置屏保，与月见聊一聊。</p>
+<div id="status" role="status">先输入设备屏幕上的六位访问码。</div>
+<section id="deviceAccess"><label>设备访问码<input id="code" inputmode="numeric" maxlength="6" autocomplete="off"></label><button id="unlock">连接设备</button></section>
+<section><details id="bridgeSettings"><summary>电脑连接 · AI 对话与生成图片</summary><p class="muted">电脑需保持开机并运行 Moonlight Bridge。此处填写 Bridge 访问令牌，不是 OpenCode 或 MiniMax API Key。</p>
+<label>Bridge 局域网地址<input id="bridge" placeholder="http://电脑的局域网地址:8787" type="url"></label>
+<label>Bridge 访问令牌<input id="bridgeToken" type="password" autocomplete="off"></label></details></section>
+<nav aria-label="管理功能"><button data-tab="pictures">屏保</button><button data-tab="audio">音乐</button><button data-tab="books">在线书库</button><button data-tab="chat">AI 对话</button><button data-tab="screen">屏幕</button><button data-tab="files">文件</button></nav>
+<section id="pictures"><h2>选择你的屏保</h2><p>照片只在手机上处理，不发送到第三方。竖屏照片会自动适配设备。</p>
+<label>从相册选择照片<input id="photo" type="file" accept="image/*"></label><p id="photoHint" class="muted">选择照片后显示预览，支持 JPEG、PNG 等浏览器可读取的图片。</p><button id="saveOriginalImage" class="secondary" disabled>只保存原图到 TF 卡</button><p id="imageImportState" class="muted" aria-live="polite">设为屏保时会先归档原图；也可以只保存原图，不更改屏保。</p>
+<h2>用描述生成屏保</h2><p class="muted">MiniMax H3 · 国内订阅。描述会发送给 MiniMax；相册照片不会随请求上传。单次生成一张竖图，可能等待数分钟。</p>
+<label>图片描述<textarea id="imagePrompt" rows="3" maxlength="2000" placeholder="例如：月光下的山水，黑白留白，无文字"></textarea></label>
+<label class="row"><input id="imageConsent" type="checkbox" style="flex:0 0 auto;width:auto">本次生成使用 MiniMax 订阅额度</label>
+<button id="generateImage">生成一张图片</button><button id="checkImage" class="secondary">查询上次任务</button><button id="saveMemory" class="secondary" disabled>重试保存生成记录到 TF 卡</button><button id="loadImage" class="secondary" disabled>使用生成图预览</button><button id="newImage" class="secondary" disabled>开始新的图片任务</button>
+<p id="imageState" class="muted" aria-live="polite">原始生成图、图片描述和生成记录会先归档到 TF 卡，之后才显示预览。超时不会自动重试。</p>
+<label>画面适配<select id="fit"><option value="cover">铺满并居中裁切</option><option value="contain">完整保留，四周留白</option></select></label>
+<canvas id="preview" hidden width="480" height="800" aria-label="屏保预览"></canvas>
+<button id="sendPhoto" disabled>上传并设为屏保</button><p class="muted">设置后，下次进入休眠图片模式时显示。首页壁纸尚未接入。</p>
+<button id="galleryRefresh" class="secondary">查看已上传图片</button><div id="gallery"></div></section>
+<section id="audio" class="hidden"><h2>导入并播放音乐</h2><p>选择手机里的音频，或粘贴 Internet Archive 可直接下载的 HTTPS MP3 地址。网络文件由设备获取后传给手机浏览器，在手机本地转换为设备播放器支持的 PCM16、16kHz、单声道 WAV；原音频、WAV 和来源记录保存在 TF 卡 <code>/RUSTMIX/MUSIC</code>。设备不做实时网络流播。请只导入你有权下载和收听的音乐。每段最长 5 分钟、原文件不超过 32 MB。</p>
+<label>选择音频<input id="audioFile" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac"></label><button id="importAudio">转换并保存到 TF 卡</button>
+<label>Internet Archive MP3 直链<input id="onlineAudioUrl" type="url" placeholder="https://archive.org/download/.../track.mp3" autocomplete="off"></label><button id="fetchOnlineAudio" class="secondary">获取网络音频并保存</button>
+<p id="audioState" class="muted" aria-live="polite">保存完成后会核对 TF 卡上的 WAV 和来源记录；设备音乐页可读取 WAV 曲目。</p></section>
+<section id="books" class="hidden"><h2>在线书库 · Project Gutenberg</h2><p>搜索一次只请求一页公开 OPDS 目录；仅保留最多 12 条 EPUB 结果，选择后下载至 TF 卡 <code>/RUSTMIX/BOOKS</code>，并使用设备现有 EPUB 阅读器校验。该目录以英语作品为主。版权状态因国家和作品而异，下载前请确认你所在地的使用权；不要批量抓取。</p>
+<label>书名或作者<input id="bookQuery" type="search" maxlength="96" placeholder="例如 Alice in Wonderland"></label><button id="searchBooks">搜索书目</button><label><input id="bookRights" type="checkbox" style="width:auto">我已查看作品版权状态，并确认可在所在地区下载和阅读。</label><div id="bookResults" aria-live="polite"></div></section>
+<section id="chat" class="hidden assistant-shell" aria-label="月见对话">
+<header class="assistant-topbar">
+<button id="chatBack" class="assistant-icon" type="button" aria-label="返回设备管理"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+<div class="assistant-identity"><span class="assistant-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.3 15.2A8.6 8.6 0 0 1 8.8 3.7 8.8 8.8 0 1 0 20.3 15.2Z"></path></svg></span><div><h2 id="assistantTitle">月见</h2><p>手机 AI 助手 · 文字模式</p></div></div>
+<button id="chatSettings" class="assistant-connect" type="button">连接</button><button id="newChat" class="assistant-new" type="button">新对话</button>
+</header>
+<div id="assistantThread" class="assistant-thread">
+<div id="chatWelcome" class="assistant-welcome"><div class="moon-stage" aria-hidden="true"><span class="moon-orbit"></span><span class="moon-orbit moon-orbit-inner"></span><span class="moon-core"></span></div><p class="assistant-eyebrow">MOONLIGHT · DEEPSEEK</p><h3>晚上好，我是月见。</h3><p>想聊什么，都可以从这里开始。现在可以用文字和我对话。</p><span id="voiceState" class="voice-state"><span class="voice-state-dot"></span>语音识别与播报尚未接通</span></div>
+<div id="conversation" class="conversation" role="log" aria-label="对话记录" aria-live="polite" aria-relevant="additions text"></div>
+<pre id="answer" class="sr-only" aria-hidden="true"></pre>
+</div>
+<footer class="assistant-composer">
+<p id="chatStatus" class="assistant-status" role="status" aria-live="polite">连接电脑 Bridge 后即可开始文字对话。</p>
+<div class="voice-notice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8a3 3 0 0 0-3 3v5.4a3 3 0 0 0 6 0V5.8a3 3 0 0 0-3-3Z"></path><path d="M5.5 10.5v.8a6.5 6.5 0 0 0 13 0v-.8M12 17.8v3.4m-3.5 0h7"></path></svg><span>设备语音尚未接通；此页面当前提供文字对话。</span></div>
+<div class="composer-row"><button id="voiceUnavailable" class="voice-unavailable" type="button" disabled aria-label="语音对话尚未接通" title="语音对话尚未接通"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8a3 3 0 0 0-3 3v5.4a3 3 0 0 0 6 0V5.8a3 3 0 0 0-3-3Z"></path><path d="M5.5 10.5v.8a6.5 6.5 0 0 0 13 0v-.8M12 17.8v3.4m-3.5 0h7"></path></svg></button><label class="sr-only" for="prompt">发消息给月见</label><textarea id="prompt" rows="1" maxlength="4000" placeholder="给月见发消息…"></textarea><button id="ask" class="assistant-send" type="button" aria-label="发送消息"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"></path></svg></button></div>
+<p class="assistant-footnote">回复会尝试保存到设备 TF 卡 <code>/AI/REPLY.TXT</code>。</p><button id="syncReply" class="assistant-save" type="button" disabled>重试保存回复到设备</button>
+</footer></section>
+<section id="screen" class="hidden"><h2>设备当前画面</h2><p>这是设备墨水屏此刻显示的内容，每 2 秒刷新一次。原始分辨率 800×480、1 位黑白。</p><canvas id="frameCanvas" width="800" height="480" style="width:100%;height:auto;border:1px solid #c9cec4;border-radius:8px;background:#fff"></canvas><p><button id="frameRefresh" type="button">立即刷新</button> <span id="frameStatus" class="muted"></span></p></section>
+<section id="files" class="hidden"><h2>设备文件</h2><button id="root" class="secondary">根目录</button><button id="up" class="secondary">上一级</button><p id="path">/</p><div id="fileList"></div><h2>上传文件</h2><label>选择文件<input id="file" type="file"></label><label for="name">保存文件名</label><input id="name" placeholder="保存名，例如 BOOK0001.TXT"><button id="upload">上传到当前目录</button><p class="muted">普通文件名使用不超过 8 位英文/数字及 3 位扩展名。</p><label for="folder">目录名称</label><input id="folder" placeholder="新目录名称"><button id="mkdir">新建目录</button></section>
+<script>
+
+'use strict';
+const $ = id => document.getElementById(id);
+const status = text => {
+ $('status').textContent = text;
+ if (document.body.classList.contains('assistant-mode')) $('chatStatus').textContent = text;
+};
+const storage = {
+ get(store, key) { try { return window[store].getItem(key) || ''; } catch { return ''; } },
+ set(store, key, value) { try { window[store].setItem(key, value); } catch {} }
+};
+let current = '/', bitmap = null, portrait = null, session = null, reply = '', photoGeneration = 0, usingGeneratedImage = false, phoneImageArchive = null;
+let imageJob = null, imageTimer = null, imageChecking = false, restoredImageNeedsCheck = false;
+try { const saved = JSON.parse(storage.get('localStorage', 'moonlightImageJob')); if (/^[a-f0-9]{32}$/.test(saved.id) && /^\/AI\/IMAGES\/I[A-F0-9]{7}$/.test(saved.archivePath)) imageJob = saved; } catch {}
+restoredImageNeedsCheck = Boolean(imageJob && !imageJob.memorySaved);
+$('code').value = storage.get('sessionStorage', 'moonlightCode');
+$('bridge').value = storage.get('localStorage', 'moonlightBridgeUrl');
+$('bridge').onchange = () => { session = null; storage.set('localStorage', 'moonlightBridgeUrl', $('bridge').value.trim()); };
+$('bridgeToken').onchange = () => { session = null; };
+function bridgeAccess() {
+ let base;
+ try { base = new URL($('bridge').value); } catch { throw Error('请填写完整的 Bridge 地址，例如 http://<bridge-host>:8787'); }
+ if (!['http:', 'https:'].includes(base.protocol) || base.username || base.password) throw Error('Bridge 地址无效，请使用 http 或 https 地址。');
+ if (!$('bridgeToken').value.trim()) throw Error('请输入 Bridge 访问令牌。');
+ return { base, headers: { Authorization: 'Bearer ' + $('bridgeToken').value.trim() } };
+}
+async function timedFetch(url, options = {}, timeout = 45000) {
+ const controller = new AbortController();
+ const timer = setTimeout(() => controller.abort(), timeout);
+ try {
+  return await fetch(url, { ...options, signal: controller.signal });
+ } catch (error) {
+  if (error.name === 'AbortError') throw Error('请求超时。操作可能已完成，请先刷新查看结果，再决定是否重试。');
+  throw Error('无法连接服务。请检查手机与设备是否在同一网络、传输页是否仍开启。');
+ } finally { clearTimeout(timer); }
+}
+async function api(path, options = {}) {
+ const code = $('code').value.trim();
+ if (!/^\d{6}$/.test(code)) throw Error('请输入六位设备访问码');
+ const response = await timedFetch(path + (path.includes('?') ? '&' : '?') + 'code=' + encodeURIComponent(code), options, 120000);
+ if (!response.ok) throw Error('设备操作失败，请检查访问码、TF 卡和文件格式；传输页空闲十分钟会关闭。');
+ return response.text();
+}
+const SHA256_K = Uint32Array.from([
+ 0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+ 0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+ 0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+ 0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+ 0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+ 0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+ 0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+ 0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+]);
+const rotateRight = (value, count) => value >>> count | value << (32 - count);
+class Sha256 {
+ constructor() {
+  this.state = Uint32Array.from([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+  this.buffer = new Uint8Array(64); this.words = new Uint32Array(64); this.buffered = 0; this.byteLength = 0; this.finished = false;
+ }
+ update(input) {
+  if (this.finished) throw Error('SHA-256 状态已结束。');
+  const bytes = input instanceof Uint8Array ? input : new Uint8Array(input);
+  this.byteLength += bytes.length; let offset = 0;
+  if (this.buffered) {
+   const count = Math.min(64 - this.buffered, bytes.length);
+   this.buffer.set(bytes.subarray(0,count),this.buffered); this.buffered += count; offset += count;
+   if (this.buffered === 64) { this.compress(this.buffer,0); this.buffered = 0; }
+  }
+  while (offset + 64 <= bytes.length) { this.compress(bytes,offset); offset += 64; }
+  if (offset < bytes.length) { this.buffer.set(bytes.subarray(offset),0); this.buffered = bytes.length - offset; }
+  return this;
+ }
+ compress(block, offset) {
+  const w=this.words;
+  for(let i=0;i<16;i++){const p=offset+i*4;w[i]=((block[p]<<24)|(block[p+1]<<16)|(block[p+2]<<8)|block[p+3])>>>0;}
+  for(let i=16;i<64;i++){const x=w[i-15],y=w[i-2],s0=rotateRight(x,7)^rotateRight(x,18)^(x>>>3),s1=rotateRight(y,17)^rotateRight(y,19)^(y>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0;}
+  let a=this.state[0],b=this.state[1],c=this.state[2],d=this.state[3],e=this.state[4],f=this.state[5],g=this.state[6],h=this.state[7];
+  for(let i=0;i<64;i++){const s1=rotateRight(e,6)^rotateRight(e,11)^rotateRight(e,25),choice=(e&f)^(~e&g),t1=(h+s1+choice+SHA256_K[i]+w[i])>>>0,s0=rotateRight(a,2)^rotateRight(a,13)^rotateRight(a,22),majority=(a&b)^(a&c)^(b&c),t2=(s0+majority)>>>0;h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;}
+  this.state[0]=(this.state[0]+a)>>>0;this.state[1]=(this.state[1]+b)>>>0;this.state[2]=(this.state[2]+c)>>>0;this.state[3]=(this.state[3]+d)>>>0;
+  this.state[4]=(this.state[4]+e)>>>0;this.state[5]=(this.state[5]+f)>>>0;this.state[6]=(this.state[6]+g)>>>0;this.state[7]=(this.state[7]+h)>>>0;
+ }
+ digest() {
+  if (this.finished) throw Error('SHA-256 状态已结束。');
+  this.finished=true;this.buffer[this.buffered++]=0x80;
+  if(this.buffered>56){this.buffer.fill(0,this.buffered);this.compress(this.buffer,0);this.buffered=0;}
+  this.buffer.fill(0,this.buffered,56);
+  const high=Math.floor(this.byteLength/0x20000000)>>>0,low=(this.byteLength*8)>>>0;
+  for(let i=0;i<4;i++){this.buffer[56+i]=(high>>>(24-i*8))&255;this.buffer[60+i]=(low>>>(24-i*8))&255;}
+  this.compress(this.buffer,0);
+  return Array.from(this.state,value=>value.toString(16).padStart(8,'0')).join('');
+ }
+}
+async function sha256Blob(blob) {
+ const hash=new Sha256(),reader=blob.stream().getReader();
+ try { while(true){const item=await reader.read();if(item.done)break;hash.update(item.value);} return hash.digest(); }
+ finally { await reader.cancel().catch(()=>{}); }
+}
+async function verifySdFile(path, expected) {
+ const code=$('code').value.trim();
+ if(!/^\d{6}$/.test(code)) throw Error('请输入六位设备访问码');
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),120000);
+ let expectedReader,actualReader;
+ const next=async reader=>{while(true){const item=await reader.read();if(item.done||item.value?.length)return item;}};
+ try {
+  const response=await fetch('/api/download?path='+encodeURIComponent(path)+'&code='+encodeURIComponent(code),{signal:controller.signal});
+  if(!response.ok||!response.body) throw Error('无法从 TF 卡读回文件：'+path);
+  expectedReader=expected.stream().getReader();actualReader=response.body.getReader();
+  const expectedHash=new Sha256(),actualHash=new Sha256();
+  let left=await next(expectedReader),right=await next(actualReader),li=0,ri=0,total=0;
+  while(!left.done||!right.done){
+   if(left.done||right.done) throw Error('TF 卡读回长度不一致：'+path);
+   const count=Math.min(left.value.length-li,right.value.length-ri),a=left.value.subarray(li,li+count),b=right.value.subarray(ri,ri+count);
+   for(let i=0;i<count;i++)if(a[i]!==b[i])throw Error('TF 卡读回内容校验失败：'+path);
+   expectedHash.update(a);actualHash.update(b);total+=count;li+=count;ri+=count;
+   if(li===left.value.length){left=await next(expectedReader);li=0;}
+   if(ri===right.value.length){right=await next(actualReader);ri=0;}
+  }
+  if(total!==expected.size)throw Error('TF 卡读回大小不一致：'+path);
+  const expectedDigest=expectedHash.digest(),actualDigest=actualHash.digest();
+  if(expectedDigest!==actualDigest)throw Error('TF 卡 SHA-256 校验失败：'+path);
+  return expectedDigest;
+ } catch(error) {
+  if(controller.signal.aborted)throw Error('TF 卡读回校验超时，请保持连接后重试。');
+  throw error;
+ } finally {
+  clearTimeout(timer);if(expectedReader)await expectedReader.cancel().catch(()=>{});if(actualReader)await actualReader.cancel().catch(()=>{});
+ }
+}
+const guarded = fn => async event => {
+ const button = event && event.currentTarget instanceof HTMLButtonElement ? event.currentTarget : null;
+ if (button && button.dataset.busy) return;
+ const wasDisabled = button && button.disabled;
+ if (button) { button.dataset.busy = '1'; button.disabled = true; button.setAttribute('aria-busy', 'true'); }
+ try { await fn(); } catch (error) { status(error.message || '操作失败'); }
+ finally { if (button) { delete button.dataset.busy; button.disabled = wasDisabled; button.removeAttribute('aria-busy'); } }
+};
+function fileName(name, folder = false) {
+ const pattern = folder ? /^[A-Za-z0-9_-]{1,8}$/ : /^[A-Za-z0-9_-]{1,8}(\.[A-Za-z0-9_-]{1,3})?$/;
+ if (!pattern.test(name)) throw Error('名称请使用最多 8 位英文、数字、下划线或短横线；文件扩展名最多 3 位。');
+ return name;
+}
+function shortMediaExtension(file) {
+ let extension = file.name.split('.').pop().toUpperCase();
+ if (extension === 'JPEG' || extension === 'JPE') extension = 'JPG';
+ if (/^[A-Z0-9]{1,3}$/.test(extension)) return extension;
+ const mime = file.type.toLowerCase();
+ return ({'image/jpeg':'JPG','image/png':'PNG','image/bmp':'BMP','image/gif':'GIF','audio/mpeg':'MP3','audio/mp4':'M4A','audio/aac':'AAC','audio/wav':'WAV','audio/x-wav':'WAV','audio/ogg':'OGG'})[mime] || 'BIN';
+}
+const join = name => (current === '/' ? '' : current) + '/' + name;
+$('unlock').onclick = guarded(async () => {
+ await api('/api/status');
+ storage.set('sessionStorage', 'moonlightCode', $('code').value.trim());
+ status('已连接。可以上传图片或管理文件。');
+});
+let frameTimer = null;
+function stopFrameLoop() { if (frameTimer) { clearInterval(frameTimer); frameTimer = null; } }
+function startFrameLoop() {
+ stopFrameLoop();
+ const tick = () => loadFrame().catch(error => { $('frameStatus').textContent = error.message; });
+ tick();
+ frameTimer = setInterval(tick, 2000);
+}
+async function loadFrame() {
+ const response = await timedFetch('/api/frame.pbm', {}, 20000);
+ if (!response.ok) throw Error('设备暂时没有画面，请先在设备上打开一页。');
+ const bytes = new Uint8Array(await response.arrayBuffer());
+ let offset = 0;
+ for (let line = 0; line < 2; line++) { while (offset < bytes.length && bytes[offset] !== 0x0A) offset++; offset++; }
+ const rowBytes = 100;
+ if (bytes.length < offset + rowBytes * 480) throw Error('画面数据不完整');
+ const canvas = $('frameCanvas');
+ const context = canvas.getContext('2d');
+ const image = context.createImageData(800, 480);
+ for (let y = 0; y < 480; y++) {
+  for (let x = 0; x < 800; x++) {
+   const bit = (bytes[offset + y * rowBytes + (x >> 3)] >> (7 - (x & 7))) & 1;
+   const value = bit ? 0 : 255;
+   const index = (y * 800 + x) * 4;
+   image.data[index] = value; image.data[index + 1] = value; image.data[index + 2] = value; image.data[index + 3] = 255;
+  }
+ }
+ context.putImageData(image, 0, 0);
+ $('frameStatus').textContent = '已更新 ' + new Date().toLocaleTimeString();
+}
+$('frameRefresh').onclick = guarded(async () => { await loadFrame(); });
+let returnTab = 'pictures';
+function selectTab(id) {
+ if (id !== 'chat') returnTab = id;
+ for (const name of ['pictures', 'audio', 'books', 'chat', 'screen', 'files']) $(name).classList.toggle('hidden', name !== id);
+ if (id === 'screen') startFrameLoop(); else stopFrameLoop();
+ document.querySelectorAll('[data-tab]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.tab === id)));
+ const assistantMode = id === 'chat';
+ document.body.classList.toggle('assistant-mode', assistantMode);
+ document.documentElement.classList.toggle('assistant-mode', assistantMode);
+ $('themeColor').content = assistantMode ? '#151c21' : '#f2f4ef';
+ if (assistantMode) $('chatStatus').textContent = '连接电脑 Bridge 后即可开始文字对话。';
+}
+document.querySelectorAll('[data-tab]').forEach(button => {
+ button.onclick = guarded(async () => { selectTab(button.dataset.tab); if (button.dataset.tab === 'files') await loadFiles(current); });
+});
+selectTab('pictures');
+function addChatMessage(role, text, state = '') {
+ const message = document.createElement('div');
+ message.className = 'chat-message ' + role + (state ? ' ' + state : '');
+ const label = document.createElement('span');
+ label.className = 'chat-message-label';
+ label.textContent = role === 'user' ? '你' : '月见';
+ const content = document.createElement('div');
+ content.className = 'chat-message-content';
+ content.textContent = text;
+ message.append(label, content);
+ $('conversation').append(message);
+ $('assistantThread').scrollTop = $('assistantThread').scrollHeight;
+ return { message, content };
+}
+$('chatBack').onclick = () => selectTab(returnTab);
+$('chatSettings').onclick = () => {
+ selectTab(returnTab);
+ $('bridgeSettings').open = true;
+ const field = /^\d{6}$/.test($('code').value.trim()) ? $('bridge') : $('code');
+ field.focus();
+};
+$('prompt').addEventListener('input', () => {
+ $('prompt').style.height = 'auto';
+ $('prompt').style.height = Math.min($('prompt').scrollHeight, 132) + 'px';
+});
+$('prompt').addEventListener('keydown', event => {
+ if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+  event.preventDefault();
+  if (!$('ask').disabled) $('ask').click();
+ }
+});
+const bookResults = $('bookResults');
+$('searchBooks').onclick = guarded(async () => {
+ const query = $('bookQuery').value.trim();
+ if (!query) throw Error('请输入书名或作者。');
+ bookResults.replaceChildren(); status('正在查询公开 OPDS 书目…');
+ const data = JSON.parse(await api('/api/books/search?query=' + encodeURIComponent(query)));
+ if (!Array.isArray(data.books) || !data.books.length) { bookResults.textContent = '没有找到可下载的 EPUB。'; status('搜索完成'); return; }
+ for (const [index, book] of data.books.entries()) {
+  const row = document.createElement('article'), title = document.createElement('h3'), author = document.createElement('p'), button = document.createElement('button');
+  title.textContent = book.title || '无标题'; author.textContent = book.author ? '作者：' + book.author : '作者信息未提供';
+  button.textContent = '下载到 TF 卡'; button.className = 'secondary';
+  button.onclick = guarded(async () => {
+   if (!$('bookRights').checked) throw Error('请先确认这部作品在你所在地区可以下载和阅读。');
+   if (!confirm('确认下载这部 EPUB 到设备 TF 卡？请确保已核实当地版权状态。')) return;
+   status('正在下载并校验 EPUB…');
+   const saved = JSON.parse(await api('/api/books/download?index=' + index + '&rights=1', {method:'POST'}));
+   status('已保存并通过 EPUB 校验：' + saved.file + '（' + saved.title + '）。打开设备阅读器即可阅读。');
+  });
+  row.append(title, author, button); bookResults.append(row);
+ }
+ status('找到 ' + data.books.length + ' 本可下载 EPUB。');
+});
+async function renderPhoto(){
+ if(!portrait)return;const c=$('preview'),g=c.getContext('2d',{willReadFrequently:true});g.fillStyle='#fff';g.fillRect(0,0,480,800);
+ const scale=Math[$('fit').value==='cover'?'max':'min'](480/portrait.width,800/portrait.height),w=portrait.width*scale,h=portrait.height*scale;
+ g.drawImage(portrait,(480-w)/2,(800-h)/2,w,h);
+ const im=g.getImageData(0,0,480,800),errors=new Float32Array(480*800);
+ for(let y=0;y<800;y++)for(let x=0;x<480;x++){const i=y*480+x,k=i*4,v=Math.max(0,Math.min(255,.2126*im.data[k]+.7152*im.data[k+1]+.0722*im.data[k+2]+errors[i])),q=v<128?0:255,e=v-q;im.data[k]=im.data[k+1]=im.data[k+2]=q;if(x<479)errors[i+1]+=e*7/16;if(y<799){if(x)errors[i+479]+=e*3/16;errors[i+480]+=e*5/16;if(x<479)errors[i+481]+=e/16}}
+ g.putImageData(im,0,0);
+ const native=document.createElement('canvas');native.width=800;native.height=480;const n=native.getContext('2d');n.translate(0,480);n.rotate(-Math.PI/2);n.drawImage(c,0,0);const pixels=n.getImageData(0,0,800,480).data;
+ const out=new Uint8Array(48062),v=new DataView(out.buffer);out[0]=66;out[1]=77;v.setUint32(2,out.length,true);v.setUint32(10,62,true);v.setUint32(14,40,true);v.setInt32(18,800,true);v.setInt32(22,480,true);v.setUint16(26,1,true);v.setUint16(28,1,true);v.setUint32(34,48000,true);v.setUint32(46,2,true);out[58]=out[59]=out[60]=255;
+ for(let y=0;y<480;y++)for(let x=0;x<800;x++)if(pixels[(y*800+x)*4]>127)out[62+(479-y)*100+(x>>3)]|=128>>(x&7);
+ bitmap=out;$('sendPhoto').disabled=false;status('预览已就绪。确认后上传并设为屏保。');
+}
+
+$('photo').onchange = guarded(async () => {
+ const file = $('photo').files[0];
+ if (!file) return;
+ const generation = ++photoGeneration;
+ bitmap = null; $('sendPhoto').disabled = true; $('preview').hidden = true;
+ phoneImageArchive = null; $('saveOriginalImage').disabled = true; $('imageImportState').textContent = '原图尚未保存到 TF 卡。';
+ if (portrait) { portrait.close(); portrait = null; }
+ if (file.size > 20 * 1024 * 1024) throw Error('请选择小于 20 MB 的照片');
+ status('正在生成黑白预览…');
+ let decoded;
+ try { decoded = await createImageBitmap(file); }
+ catch { throw Error('此图片无法读取，请改选 JPEG 或 PNG 照片。'); }
+ if (generation !== photoGeneration) { decoded.close(); return; }
+ usingGeneratedImage=false; portrait = decoded; await renderPhoto();
+ $('preview').hidden = false; $('photoHint').textContent = '检查裁切范围后，再上传设置屏保。'; $('saveOriginalImage').disabled = false;
+});
+async function archivePhoneImage(file) {
+ if (!file) throw Error('请先从相册选择图片。');
+ if (file.size > 20 * 1024 * 1024) throw Error('原图不能超过 20 MB。');
+ if (phoneImageArchive && phoneImageArchive.sourceName === file.name && phoneImageArchive.size === file.size && phoneImageArchive.lastModified === file.lastModified) return phoneImageArchive;
+ const root = '/RUSTMIX/IMAGES';
+ await api('/api/mkdir?path=' + encodeURIComponent(root), {method:'POST'});
+ const entries = JSON.parse(await api('/api/list?path=' + encodeURIComponent(root)));
+ const used = new Set(entries.map(entry => entry.name.toUpperCase()));
+ const extension = shortMediaExtension(file); let base = '';
+ for (let i = 1; i <= 99999; i++) {
+  const candidate = 'IMG' + String(i).padStart(5, '0');
+  if (!used.has(candidate + '.' + extension) && !used.has(candidate + '.TXT')) { base = candidate; break; }
+ }
+ if (!base) throw Error('图片目录已满，请先整理 TF 卡。');
+ const sourcePath = root + '/' + base + '.' + extension, infoPath = root + '/' + base + '.TXT';
+ const sourceHash = await sha256Blob(file);
+ const info = {source_name:file.name,source_type:file.type,source_bytes:file.size,source_sha256:sourceHash,source_path:sourcePath,wallpaper:null};
+ const infoBlob = new Blob([JSON.stringify(info,null,2)], {type:'application/json'});
+ await api('/api/upload?path=' + encodeURIComponent(sourcePath), {method:'POST',body:file});
+ await api('/api/upload?path=' + encodeURIComponent(infoPath), {method:'POST',body:infoBlob});
+ const savedHash = await verifySdFile(sourcePath, file);
+ if (savedHash !== sourceHash) throw Error('TF 卡原图 SHA-256 校验失败：' + sourcePath);
+ await verifySdFile(infoPath, infoBlob);
+ const saved = JSON.parse(await api('/api/list?path=' + encodeURIComponent(root)));
+ for (const [name,size] of [[base+'.'+extension,file.size],[base+'.TXT',infoBlob.size]]) {
+  if (!saved.some(entry => entry.name.toUpperCase() === name && entry.kind === 'file' && entry.size === size)) throw Error('TF 卡原图归档校验失败：' + name);
+ }
+ phoneImageArchive = {sourceName:file.name,size:file.size,lastModified:file.lastModified,sourcePath,infoPath,info};
+ $('saveOriginalImage').disabled = true; $('imageImportState').textContent = '原图及来源记录已写入并核对 TF 卡：' + sourcePath;
+ return phoneImageArchive;
+}
+async function updatePhoneImageWallpaper(name) {
+ if (!phoneImageArchive) return;
+ const info = {...phoneImageArchive.info,wallpaper:'/SLEEP/'+name};
+ const blob = new Blob([JSON.stringify(info,null,2)], {type:'application/json'});
+ await api('/api/upload?path=' + encodeURIComponent(phoneImageArchive.infoPath), {method:'POST',body:blob});
+ await verifySdFile(phoneImageArchive.infoPath, blob);
+ const entries = JSON.parse(await api('/api/list?path=' + encodeURIComponent('/RUSTMIX/IMAGES')));
+ if (!entries.some(entry => entry.name.toUpperCase() === phoneImageArchive.infoPath.split('/').at(-1).toUpperCase() && entry.kind === 'file' && entry.size === blob.size)) throw Error('屏保关联记录校验失败。');
+ phoneImageArchive.info = info;
+}
+$('saveOriginalImage').onclick = guarded(async () => {
+ try { await archivePhoneImage($('photo').files[0]); }
+ catch (error) { $('imageImportState').textContent = error.message || '原图导入失败。'; throw error; }
+});
+$('fit').onchange = guarded(async () => { if (portrait) await renderPhoto(); });
+async function imageRequest(path, options = {}) {
+ const {base, headers} = bridgeAccess();
+ if (imageJob && imageJob.base !== base.origin) throw Error('请恢复上次图片任务使用的 Bridge 地址，再查询结果。');
+ const response = await timedFetch(new URL(path, base), {...options, headers: {...headers, ...(options.headers || {})}}, 20000);
+ if (!response.ok) {
+  let data; try { data = await response.json(); } catch {}
+  const error = Error(data?.error || '图片任务查询失败，请检查电脑端服务。');
+  error.httpStatus = response.status;
+  throw error;
+ }
+ return response;
+}
+async function loadGeneratedImage(automatic = false) {
+ if (!imageJob) throw Error('暂无图片任务');
+ const selected = imageJob.id, epoch = photoGeneration;
+ const response = await imageRequest('/v1/images/' + selected + '/content');
+ const blob = await response.blob();
+ if (blob.size > 16 * 1024 * 1024 || blob.type !== 'image/png') throw Error('生成图片格式或大小不符合要求。');
+ if (!imageJob.memorySaved) await saveImageMemory(blob);
+ let decoded;
+ try { decoded = await createImageBitmap(blob); } catch { throw Error('生成图无法解码，请检查电脑端原图。'); }
+ if (selected !== imageJob?.id || epoch !== photoGeneration || (automatic && imageJob.photoEpoch !== epoch)) {
+  decoded.close(); $('imageState').textContent = '图片已生成。你刚更换了照片，点击“使用生成图预览”可切换。'; return;
+ }
+ ++photoGeneration;
+ if (portrait) portrait.close();
+ portrait = decoded; usingGeneratedImage=true; await renderPhoto(); $('preview').hidden = false;
+ $('photoHint').textContent = '当前为 H3 生成图。确认黑白预览后上传，才会替换屏保。';
+ $('imageState').textContent = '原始 PNG、描述和记录已归档到 TF 卡。以下为黑白预览，可上传设为屏保。';
+}
+async function saveImageMemory(blob = null) {
+ if (!imageJob) throw Error('暂无图片任务');
+ $('imageState').textContent = '正在把原图、描述和生成记录写入 TF 卡…';
+ const response = await imageRequest('/v1/images/' + imageJob.id + '/memory');
+ const memory = await response.json();
+ if (memory.job_id !== imageJob.id || memory.model !== 'MiniMax-H3-Image' || typeof memory.prompt !== 'string') throw Error('电脑端返回的图片记录无效。');
+ if (!blob) {
+  const image = await imageRequest('/v1/images/' + imageJob.id + '/content');
+  blob = await image.blob();
+ }
+ if (blob.size !== memory.png_bytes || blob.size > 16 * 1024 * 1024 || blob.type !== 'image/png') throw Error('原图大小与生成记录不匹配。');
+ const dir = imageJob.archivePath;
+ const sourcePath = dir + '/RAW.PNG', promptPath = dir + '/PROMPT.TXT', detailsPath = dir + '/INFO.TXT';
+ const promptBlob = new Blob([memory.prompt],{type:'text/plain;charset=utf-8'});
+ const pngHash = await sha256Blob(blob), promptHash = await sha256Blob(promptBlob);
+ const details = {job_id:imageJob.id,model:memory.model,generated_at:memory.generated_at,prompt:memory.prompt,
+  source_png:sourcePath,png_sha256:pngHash,prompt_sha256:promptHash,wallpaper:imageJob.wallpaper ? '/SLEEP/' + imageJob.wallpaper : null};
+ const detailsBlob = new Blob([JSON.stringify(details,null,2)],{type:'application/json'});
+ await api('/api/upload?path=' + encodeURIComponent(sourcePath), {method:'POST',body:blob});
+ await api('/api/upload?path=' + encodeURIComponent(promptPath), {method:'POST',body:promptBlob});
+ await api('/api/upload?path=' + encodeURIComponent(detailsPath), {method:'POST',body:detailsBlob});
+ const savedPngHash = await verifySdFile(sourcePath, blob);
+ if (savedPngHash !== pngHash) throw Error('TF 卡生成图片 SHA-256 校验失败。');
+ const savedPromptHash = await verifySdFile(promptPath, promptBlob);
+ if (savedPromptHash !== promptHash) throw Error('TF 卡图片描述 SHA-256 校验失败。');
+ await verifySdFile(detailsPath, detailsBlob);
+ const entries = JSON.parse(await api('/api/list?path=' + encodeURIComponent(dir)));
+ for(const [name,size] of [['RAW.PNG',blob.size],['PROMPT.TXT',promptBlob.size],['INFO.TXT',detailsBlob.size]]) {
+  if(!entries.some(entry=>entry.name.toUpperCase()===name&&entry.kind==='file'&&entry.size===size)) throw Error('内存卡归档校验失败：'+name);
+ }
+ imageJob.memorySaved=true;storage.set('localStorage','moonlightImageJob',JSON.stringify(imageJob));
+ $('saveMemory').disabled=true;$('newImage').disabled=false;
+ $('imageState').textContent='原始 PNG、原始描述及生成信息已写入并核对 TF 卡：'+dir+'。';
+}
+async function checkImageResult(automatic = false) {
+ if (!imageJob || imageChecking) return;
+ clearTimeout(imageTimer); imageChecking = true;
+ try {
+  const response = await imageRequest('/v1/images/' + imageJob.id);
+  const data = await response.json();
+  if (!['queued','running','ready','outcome_unknown'].includes(data.state)) throw Error('图片任务状态异常。');
+  restoredImageNeedsCheck = false;
+  $('newImage').disabled = ['queued','running'].includes(data.state) || data.state === 'ready' && !imageJob.memorySaved;
+  $('loadImage').disabled = data.state !== 'ready';
+  if (data.state === 'ready') {
+   $('imageState').textContent = '图片已生成，正在先归档原图和描述…';
+   if (!imageJob.memorySaved) await loadGeneratedImage(true);
+   else if (automatic) await loadGeneratedImage(true);
+   else $('imageState').textContent = '图片及生成记忆已在 TF 卡，可点击“使用生成图预览”。';
+  } else if (data.state === 'outcome_unknown') {
+   $('imageState').textContent = data.error || '生成结果未确认，请先查看 MiniMax 控制台，勿重复生成。';
+  } else {
+   $('imageState').textContent = data.state === 'queued' ? '任务已保存，等待电脑资源空闲…' : 'H3 正在生成，请耐心等待。关闭页面后可回来查询。';
+   imageTimer = setTimeout(() => checkImageResult(true), 3000);
+  }
+ } catch (error) {
+  $('imageState').textContent = '结果未确认：' + error.message + ' 请查询上次任务，不要重新生成。';
+  $('newImage').disabled = Boolean(imageJob && (!imageJob.memorySaved || restoredImageNeedsCheck));
+  if(imageJob) $('saveMemory').disabled = false;
+ } finally { imageChecking = false; }
+}
+$('generateImage').onclick = guarded(async () => {
+ if (imageJob) throw Error('请先查询上次任务，或确认结果后开始新任务。');
+ const prompt = $('imagePrompt').value.trim();
+ if (!prompt || prompt.length > 2000) throw Error('请输入 1–2000 字图片描述');
+ if (!$('imageConsent').checked) throw Error('请先确认使用 MiniMax 订阅额度');
+ const {base} = bridgeAccess();
+ await api('/api/status');
+ const random = new Uint8Array(16); crypto.getRandomValues(random);
+ const id=Array.from(random,x=>x.toString(16).padStart(2,'0')).join('');
+ await api('/api/mkdir?path=/AI/IMAGES',{method:'POST'});
+ const existing=new Set(JSON.parse(await api('/api/list?path=/AI/IMAGES')).map(item=>item.name.toUpperCase()));
+ let archivePath;
+ for(let index=0;index<16;index++) {
+  const folder='I'+id.slice(0,6).toUpperCase()+index.toString(16).toUpperCase();
+  if(!existing.has(folder)){archivePath='/AI/IMAGES/'+folder;break;}
+ }
+ if(!archivePath) throw Error('内存卡归档目录冲突，请重新开始任务。');
+ await api('/api/mkdir?path='+encodeURIComponent(archivePath),{method:'POST'});
+ imageJob = {id,base:base.origin,archivePath,photoEpoch:photoGeneration,memorySaved:false,wallpaper:null};
+ storage.set('localStorage','moonlightImageJob',JSON.stringify(imageJob));
+ $('imageState').textContent = '正在提交一次图片任务…';
+ try {
+  await imageRequest('/v1/images', {method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({request_id: imageJob.id, prompt, confirm_usage: true})});
+  await checkImageResult(true);
+ } catch (error) {
+  $('imageState').textContent = '提交结果未确认：' + error.message + ' 请先查询任务，不要重复生成。';
+  $('newImage').disabled = true;
+ }
+});
+$('checkImage').onclick = guarded(async () => { if (!imageJob) throw Error('暂无已保存任务'); await checkImageResult(); });
+$('loadImage').onclick = guarded(() => loadGeneratedImage());
+$('saveMemory').onclick = guarded(() => saveImageMemory());
+$('newImage').onclick = () => {
+ if (!confirm('确定开始新任务？这不会取消上次生成。若上次结果未确认，请先查看控制台，避免重复消耗额度。')) return;
+ clearTimeout(imageTimer); imageJob = null;
+ storage.set('localStorage','moonlightImageJob','');
+ $('imageConsent').checked = false; $('loadImage').disabled = true; $('newImage').disabled = true; $('saveMemory').disabled = true;
+ $('imageState').textContent = '可以输入新的图片描述。原预览和设备屏保均保留。';
+};
+if (imageJob) {
+ $('imageState').textContent = '发现上次任务，请先查询；原图与记录归档到 TF 卡前不能开始新任务。';
+ $('newImage').disabled = restoredImageNeedsCheck;
+}
+$('sendPhoto').onclick = guarded(async () => {
+ if (!bitmap) throw Error('请先选择图片');
+ const sourceFile = usingGeneratedImage ? null : $('photo').files[0];
+ if (sourceFile) await archivePhoneImage(sourceFile);
+ status('正在上传屏保，请保持页面开启…');
+ const data = JSON.parse(await api('/api/wallpaper', { method: 'POST', body: bitmap }));
+ try { await verifySdFile('/SLEEP/' + data.name, new Blob([bitmap], {type:'image/bmp'})); }
+ catch (error) { throw Error('设备已接收屏保文件，但读回校验未通过：' + error.message); }
+ status('已设为屏保：' + data.name + '。下次进入休眠图片模式时生效。');
+ if (sourceFile) {
+  try { await updatePhoneImageWallpaper(data.name); $('imageImportState').textContent = '原图、来源记录和屏保图均已保存在 TF 卡。'; }
+  catch (error) { $('imageImportState').textContent = '原图和屏保已保存；屏保关联记录更新失败：' + error.message; }
+ }
+ if (imageJob && imageJob.memorySaved && usingGeneratedImage) {
+  imageJob.wallpaper = data.name; storage.set('localStorage', 'moonlightImageJob', JSON.stringify(imageJob));
+  try { await saveImageMemory(); status('屏保和图片记忆已存入 TF 卡：' + imageJob.archivePath); }
+  catch (error) { $('saveMemory').disabled = false; status('屏保已设好，但关联记录未更新。点击“重试保存生成记录到 TF 卡”；不会重新生成。' + error.message); }
+ }
+});
+$('galleryRefresh').onclick = guarded(async () => {
+ const rows = JSON.parse(await api('/api/list?path=/SLEEP'));
+ $('gallery').replaceChildren();
+ const images = rows.filter(entry => entry.name.toUpperCase().endsWith('.BMP'));
+ if (!images.length) { $('gallery').textContent = '还没有屏保图片，先从相册上传一张。'; return; }
+ for (const entry of images) {
+  const button = document.createElement('button'); button.textContent = '使用 ' + entry.name; button.className = 'secondary';
+  button.onclick = guarded(async () => { await api('/api/wallpaper/select?name=' + encodeURIComponent(entry.name), { method: 'POST' }); status('已设为屏保：' + entry.name); });
+  $('gallery').append(button);
+ }
+});
+async function convertPhoneAudioToWav(file) {
+ if (!file) throw Error('请先选择音频文件。');
+ if (file.size > 32 * 1024 * 1024) throw Error('音频原文件不能超过 32 MB。');
+ if (!/^audio\//i.test(file.type) && !/\.(mp3|m4a|aac|wav|ogg|flac)$/i.test(file.name)) throw Error('请选择 MP3、M4A、AAC、WAV 等音频文件。');
+ const url = URL.createObjectURL(file), probe = new Audio();
+ let duration;
+ try {
+  await new Promise((resolve, reject) => {
+   const timeout = setTimeout(() => reject(Error('读取音频时长超时，请重新选择文件。')), 15000);
+   probe.onloadedmetadata = () => { clearTimeout(timeout); resolve(); };
+   probe.onerror = () => { clearTimeout(timeout); reject(Error('手机浏览器无法解码此音频格式。')); };
+   probe.preload = 'metadata'; probe.src = url;
+  });
+  duration = probe.duration;
+ } finally { probe.onloadedmetadata = null; probe.onerror = null; probe.removeAttribute('src'); URL.revokeObjectURL(url); }
+ if (!Number.isFinite(duration) || duration <= 0 || duration > 300) throw Error('音频需在 5 分钟以内，且浏览器能读取时长。');
+ const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+ const OfflineAudioContextClass = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+ if (!AudioContextClass || !OfflineAudioContextClass) throw Error('此手机浏览器缺少本地音频转换功能，请使用新版 Safari 或 Chrome。');
+ const context = new AudioContextClass();
+ try {
+  const decoded = await context.decodeAudioData(await file.arrayBuffer());
+  if (decoded.duration > 300) throw Error('音频超过 5 分钟。');
+  const frames = Math.ceil(decoded.duration * 16000);
+  if (frames < 1 || frames * 2 + 44 > 64 * 1024 * 1024) throw Error('转换后的 WAV 超出设备文件大小限制。');
+  const offline = new OfflineAudioContextClass(1, frames, 16000);
+  const source = offline.createBufferSource(); source.buffer = decoded; source.connect(offline.destination); source.start(0);
+  const mono = await offline.startRendering(), samples = mono.getChannelData(0);
+  const bytes = new ArrayBuffer(44 + samples.length * 2), view = new DataView(bytes);
+  const tag = (offset, value) => { for (let i = 0; i < value.length; i++) view.setUint8(offset + i, value.charCodeAt(i)); };
+  tag(0, 'RIFF'); view.setUint32(4, bytes.byteLength - 8, true); tag(8, 'WAVE'); tag(12, 'fmt ');
+  view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+  view.setUint32(24, 16000, true); view.setUint32(28, 32000, true); view.setUint16(32, 2, true);
+  view.setUint16(34, 16, true); tag(36, 'data'); view.setUint32(40, samples.length * 2, true);
+  for (let i = 0; i < samples.length; i++) {
+   const sample = Math.max(-1, Math.min(1, samples[i]));
+   view.setInt16(44 + i * 2, Math.round(sample < 0 ? sample * 32768 : sample * 32767), true);
+  }
+  return { blob: new Blob([bytes], {type:'audio/wav'}), duration: decoded.duration };
+ } finally { await context.close().catch(() => {}); }
+}
+async function importAudioFile(file) {
+ if (!file) throw Error('请先选择音频文件。');
+ $('audioState').textContent = '正在手机本地转换音频；请保持页面开启…';
+ try {
+  const {blob, duration} = await convertPhoneAudioToWav(file);
+  const sourceHash = await sha256Blob(file), outputHash = await sha256Blob(blob);
+  const root = '/RUSTMIX/MUSIC';
+  await api('/api/mkdir?path=' + encodeURIComponent(root), {method:'POST'});
+  const entries = JSON.parse(await api('/api/list?path=' + encodeURIComponent(root)));
+  const used = new Set(entries.map(entry => entry.name.toUpperCase())), sourceExtension = shortMediaExtension(file);
+  let base = '';
+  for (let i = 1; i <= 99999; i++) {
+   const candidate = 'AUD' + String(i).padStart(5, '0');
+   const sourceBase = 'SRC' + String(i).padStart(5, '0');
+   if (!used.has(candidate + '.WAV') && !used.has(candidate + '.TXT') && !used.has(sourceBase + '.' + sourceExtension)) { base = candidate; break; }
+  }
+  if (!base) throw Error('音乐目录已满，请先整理 TF 卡中的曲目。');
+  const index = base.slice(3), audioPath = root + '/' + base + '.WAV', infoPath = root + '/' + base + '.TXT', sourcePath = root + '/SRC' + index + '.' + sourceExtension;
+  await api('/api/upload?path=' + encodeURIComponent(sourcePath), {method:'POST', body:file});
+  await api('/api/upload?path=' + encodeURIComponent(audioPath), {method:'POST', body:blob});
+  const info = new Blob([JSON.stringify({source_name:file.name, source_type:file.type, source_bytes:file.size, source_sha256:sourceHash, source_path:sourcePath, duration_seconds:Math.round(duration), output_path:audioPath, output_sha256:outputHash, output:'PCM16 mono 16000Hz WAV'}, null, 2)], {type:'application/json'});
+  await api('/api/upload?path=' + encodeURIComponent(infoPath), {method:'POST', body:info});
+  if (await verifySdFile(sourcePath, file) !== sourceHash) throw Error('TF 卡原音频 SHA-256 校验失败。');
+  if (await verifySdFile(audioPath, blob) !== outputHash) throw Error('TF 卡 WAV SHA-256 校验失败。');
+  await verifySdFile(infoPath, info);
+  const saved = JSON.parse(await api('/api/list?path=' + encodeURIComponent(root)));
+  for (const [name, size] of [[sourcePath.split('/').at(-1), file.size], [base + '.WAV', blob.size], [base + '.TXT', info.size]]) {
+   if (!saved.some(entry => entry.name.toUpperCase() === name && entry.kind === 'file' && entry.size === size)) throw Error('TF 卡写入核验失败：' + name);
+  }
+  $('audioState').textContent = '已转换并核对 TF 卡：' + audioPath + '。来源记录：' + infoPath + '。可在设备“音乐”页播放。';
+ } catch (error) { $('audioState').textContent = error.message || '音频导入失败。'; throw error; }
+}
+$('importAudio').onclick = guarded(async () => importAudioFile($('audioFile').files[0]));
+$('fetchOnlineAudio').onclick = guarded(async () => {
+ const source = $('onlineAudioUrl').value.trim();
+ if (!source) throw Error('请粘贴 Internet Archive 的 MP3 直链。');
+ const code = $('code').value.trim();
+ if (!/^\d{6}$/.test(code)) throw Error('请输入六位设备访问码。');
+ $('audioState').textContent = '设备正在获取 MP3；完成后由手机本地转换…';
+ const response = await timedFetch('/api/music/fetch?code=' + encodeURIComponent(code), {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:source}, 120000);
+ if (!response.ok) {
+  const detail = await response.text().catch(() => '');
+  throw Error(detail || '网络音频获取失败；请使用可直接下载的 HTTPS MP3 地址。');
+ }
+ const blob = await response.blob();
+ if (!blob.size || blob.size > 32 * 1024 * 1024) throw Error('MP3 为空或超过 32 MB。');
+ await importAudioFile(new File([blob], 'ONLINE.MP3', {type:'audio/mpeg'}));
+});
+async function loadFiles(path) {
+ const rows = JSON.parse(await api('/api/list?path=' + encodeURIComponent(path)));
+ current = path; $('path').textContent = path; $('fileList').replaceChildren();
+ if (!rows.length) { $('fileList').textContent = '此目录为空，可以上传文件或创建目录。'; return; }
+ for (const entry of rows) {
+  const row = document.createElement('article'), button = document.createElement('button');
+  button.className = 'secondary'; button.textContent = (entry.kind === 'folder' ? '目录 · ' : '文件 · ') + entry.name;
+  const path = join(entry.name);
+  button.onclick = guarded(async () => {
+   if (entry.kind === 'folder') return loadFiles(path);
+   const response = await timedFetch('/api/download?path=' + encodeURIComponent(path) + '&code=' + encodeURIComponent($('code').value), {}, 120000);
+   if (!response.ok) throw Error('下载失败，请重新连接设备后重试。');
+   const url = URL.createObjectURL(await response.blob()), link = document.createElement('a');
+   link.href = url; link.download = entry.name; link.click(); setTimeout(() => URL.revokeObjectURL(url), 10000);
+  });
+  row.append(button); addFileActions(row, path, entry.name); $('fileList').append(row);
+ }
+}
+function addFileActions(row, path, name) {
+ for (const action of ['rename', 'delete']) {
+  const button = document.createElement('button'); button.className = 'secondary'; button.textContent = action === 'rename' ? '重命名' : '删除';
+  button.onclick = guarded(async () => {
+   if (action === 'delete') {
+    if (!confirm('删除 ' + name + '？此操作不可恢复。')) return;
+    await api('/api/delete?path=' + encodeURIComponent(path), { method: 'POST' });
+   } else {
+    const next = prompt('新名称（英文或数字，最多8位及3位扩展名）', name);
+    if (!next || next === name) return;
+    fileName(next);
+    const to = path.slice(0, path.lastIndexOf('/') + 1) + next;
+    await api('/api/rename?from=' + encodeURIComponent(path) + '&to=' + encodeURIComponent(to), { method: 'POST' });
+   }
+   await loadFiles(current); status('操作已完成');
+  });
+  row.append(button);
+ }
+}
+$('root').onclick = guarded(() => loadFiles('/'));
+$('up').onclick = guarded(() => loadFiles(current.slice(0, current.lastIndexOf('/')) || '/'));
+$('upload').onclick = guarded(async () => {
+ const file = $('file').files[0]; if (!file) throw Error('请选择文件');
+ if (file.size > 64 * 1024 * 1024) throw Error('单个文件不能超过 64 MB。');
+ const name = fileName($('name').value.trim() || file.name);
+ status('正在上传文件，请保持页面开启…');
+ await api('/api/upload?path=' + encodeURIComponent(join(name)), { method: 'POST', body: file });
+ await loadFiles(current); status('文件已上传');
+});
+$('mkdir').onclick = guarded(async () => {
+ const name = fileName($('folder').value.trim(), true);
+ await api('/api/mkdir?path=' + encodeURIComponent(join(name)), { method: 'POST' });
+ await loadFiles(current); status('目录已创建');
+});
+async function syncReply() {
+ if (!reply) throw Error('暂无可保存的回复');
+ $('syncReply').disabled = true;
+ try {
+  await api('/api/mkdir?path=/AI', { method: 'POST' });
+  await api('/api/upload?path=/AI/REPLY.TXT', { method: 'POST', body: new Blob([reply], { type: 'text/plain;charset=utf-8' }) });
+  status('回复已同步到设备 /AI/REPLY.TXT');
+ } catch {
+  status('AI 已回复，但保存到 TF 卡失败。回复仍在下方，可点击“重试保存到设备”，无需重新询问 AI。');
+  $('syncReply').disabled = false;
+ }
+}
+$('syncReply').onclick = async () => { if ($('syncReply').dataset.busy) return; $('syncReply').dataset.busy = '1'; try { await syncReply(); } finally { delete $('syncReply').dataset.busy; } };
+$('newChat').onclick = () => {
+ session = null; reply = ''; $('answer').textContent = ''; $('conversation').replaceChildren(); $('chatWelcome').hidden = false; $('syncReply').disabled = true;
+ $('chatStatus').textContent = '已开始新对话。连接 Bridge 后即可发送消息。';
+ $('assistantThread').scrollTop = 0;
+};
+$('ask').onclick = guarded(async () => {
+ const message = $('prompt').value.trim(); if (!message) throw Error('请输入内容');
+ const {base} = bridgeAccess();
+ $('prompt').value = ''; $('prompt').style.height = 'auto'; $('chatWelcome').hidden = true;
+ addChatMessage('user', message);
+ const pending = addChatMessage('assistant', '月见正在思考…', 'pending');
+ $('assistantThread').classList.add('is-thinking'); $('newChat').disabled = true; status('正在检查设备连接…');
+ try {
+  await api('/api/status'); status('正在等待 DeepSeek 回复…');
+  const response = await timedFetch(new URL('/v1/chat', base), { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + $('bridgeToken').value.trim() }, body: JSON.stringify({ message, session_id: session }) }, 95000);
+  let data; try { data = await response.json(); } catch { throw Error('Bridge 返回格式异常，请检查地址与服务版本。'); }
+  if (!response.ok) throw Error(data.error || 'AI 服务未就绪');
+  if (typeof data.text !== 'string' || typeof data.session_id !== 'string') throw Error('Bridge 回复格式不完整。');
+  session = data.session_id; reply = data.text; $('answer').textContent = reply; pending.content.textContent = reply; pending.message.classList.remove('pending'); $('syncReply').disabled = true;
+  storage.set('localStorage', 'moonlightBridgeUrl', $('bridge').value.trim());
+  status('月见已回复，正在保存到设备…');
+  await syncReply();
+ } catch (error) {
+  pending.message.remove();
+  status(error.message || '暂时无法连接月见，请检查设备与 Bridge 连接。');
+  throw error;
+ } finally { $('assistantThread').classList.remove('is-thinking'); $('newChat').disabled = false; }
+});
+
+</script></html>
