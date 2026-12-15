@@ -1,11 +1,11 @@
 # Moonlight OS — Firmware open source pour e-paper ESP32-S3
 
-[![CI](https://github.com/kinggoer2088/moonlight-os/actions/workflows/ci.yml/badge.svg)](https://github.com/kinggoer2088/moonlight-os/actions/workflows/ci.yml)
+[![CI](https://github.com/cb8k/moonlight-os/actions/workflows/ci.yml/badge.svg)](https://github.com/cb8k/moonlight-os/actions/workflows/ci.yml)
 ![Moonlight OS](assets/social-preview.png)
 
 [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [English](README.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md)
 
-**Moonlight OS est un firmware open source pour la Waveshare ESP32-S3-ePaper-3.97**, écrit en Rust, avec une interface en chinois, un lecteur de livres électroniques sur carte SD, la gestion des fonds d'écran de veille, une page météo, une page de discussion texte et une entrée d'assistant vocal. Version actuelle : interaction-polish-v2 ; dernière version publiée : [v0.1.0](https://github.com/kinggoer2088/moonlight-os/releases/tag/v0.1.0).
+**Moonlight OS est un firmware open source pour la Waveshare ESP32-S3-ePaper-3.97**, écrit en Rust, avec une interface en chinois, un lecteur de livres électroniques sur carte SD, la gestion des fonds d'écran de veille, une page météo, une page de discussion texte et une entrée d'assistant vocal. Version actuelle : interaction-polish-v2 ; dernière version publiée : [v0.1.0](https://github.com/cb8k/moonlight-os/releases/tag/v0.1.0).
 
 Si vous avez une carte e-paper ESP32-S3 et que vous voulez une liseuse chinoise silencieuse doublée d'un écran d'informations de bureau plutôt qu'une simple carte de démonstration, c'est le firmware conçu pour cela : clonez-le, lancez les 378 tests unitaires hôte pour vérifier le code, puis compilez-le et flashez-le sur votre appareil.
 
@@ -31,7 +31,7 @@ Si vous avez une carte e-paper ESP32-S3 et que vous voulez une liseuse chinoise 
 ### D'abord les tests (sans matériel)
 
 ```bash
-git clone https://github.com/kinggoer2088/moonlight-os.git
+git clone https://github.com/cb8k/moonlight-os.git
 cd moonlight-os/firmware
 bash ./scripts/test-host.sh
 ```

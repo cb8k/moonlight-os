@@ -1,11 +1,11 @@
 # Moonlight OS — Firmware de código abierto para e-paper ESP32-S3
 
-[![CI](https://github.com/kinggoer2088/moonlight-os/actions/workflows/ci.yml/badge.svg)](https://github.com/kinggoer2088/moonlight-os/actions/workflows/ci.yml)
+[![CI](https://github.com/cb8k/moonlight-os/actions/workflows/ci.yml/badge.svg)](https://github.com/cb8k/moonlight-os/actions/workflows/ci.yml)
 ![Moonlight OS](assets/social-preview.png)
 
 [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [English](README.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md)
 
-**Moonlight OS es firmware de código abierto para la Waveshare ESP32-S3-ePaper-3.97**, escrito en Rust, con interfaz en chino, lector de libros electrónicos desde tarjeta SD, gestión de fondos de pantalla de reposo, página del tiempo, página de chat de texto y entrada de asistente de voz. Versión actual: interaction-polish-v2; última versión publicada: [v0.1.0](https://github.com/kinggoer2088/moonlight-os/releases/tag/v0.1.0).
+**Moonlight OS es firmware de código abierto para la Waveshare ESP32-S3-ePaper-3.97**, escrito en Rust, con interfaz en chino, lector de libros electrónicos desde tarjeta SD, gestión de fondos de pantalla de reposo, página del tiempo, página de chat de texto y entrada de asistente de voz. Versión actual: interaction-polish-v2; última versión publicada: [v0.1.0](https://github.com/cb8k/moonlight-os/releases/tag/v0.1.0).
 
 Si tienes una placa e-paper ESP32-S3 y quieres un lector en chino silencioso y pantalla de información de escritorio en lugar de una placa de demostración, este es el firmware pensado para eso: clónalo, ejecuta las 378 pruebas unitarias de host para verificar el código y luego compílalo y súbelo a tu dispositivo.
 
@@ -31,7 +31,7 @@ Si tienes una placa e-paper ESP32-S3 y quieres un lector en chino silencioso y p
 ### Primero las pruebas (sin hardware)
 
 ```bash
-git clone https://github.com/kinggoer2088/moonlight-os.git
+git clone https://github.com/cb8k/moonlight-os.git
 cd moonlight-os/firmware
 bash ./scripts/test-host.sh
 ```

@@ -1,11 +1,11 @@
 # Moonlight OS — ESP32-S3 電子ペーパー向けオープンソース・ファームウェア
 
-[![CI](https://github.com/kinggoer2088/moonlight-os/actions/workflows/ci.yml/badge.svg)](https://github.com/kinggoer2088/moonlight-os/actions/workflows/ci.yml)
+[![CI](https://github.com/cb8k/moonlight-os/actions/workflows/ci.yml/badge.svg)](https://github.com/cb8k/moonlight-os/actions/workflows/ci.yml)
 ![Moonlight OS](assets/social-preview.png)
 
 [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [English](README.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md)
 
-**Moonlight OS は Waveshare ESP32-S3-ePaper-3.97 向けのオープンソース電子ペーパー・ファームウェア**です。Rust 製で、中国語 UI、SD カードの電子書籍リーダー、スリープ壁紙管理、天気ページ、テキストチャットページ、音声アシスタント入口を備えています。現在のバージョンは interaction-polish-v2、最新リリースは [v0.1.0](https://github.com/kinggoer2088/moonlight-os/releases/tag/v0.1.0) です。
+**Moonlight OS は Waveshare ESP32-S3-ePaper-3.97 向けのオープンソース電子ペーパー・ファームウェア**です。Rust 製で、中国語 UI、SD カードの電子書籍リーダー、スリープ壁紙管理、天気ページ、テキストチャットページ、音声アシスタント入口を備えています。現在のバージョンは interaction-polish-v2、最新リリースは [v0.1.0](https://github.com/cb8k/moonlight-os/releases/tag/v0.1.0) です。
 
 ESP32-S3 電子ペーパーボードを持っていて、デモが動くだけの基板ではなく、静かな中国語リーダー兼デスクトップ情報画面にしたい人向けに作られています。clone して 378 件のホスト単体テストでコードを検証し、そのままビルドして実機に書き込めます。
 
@@ -31,7 +31,7 @@ ESP32-S3 電子ペーパーボードを持っていて、デモが動くだけ�
 ### まずテスト（ハードウェア不要）
 
 ```bash
-git clone https://github.com/kinggoer2088/moonlight-os.git
+git clone https://github.com/cb8k/moonlight-os.git
 cd moonlight-os/firmware
 bash ./scripts/test-host.sh
 ```

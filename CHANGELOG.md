@@ -41,5 +41,5 @@ ESP32-S3-ePaper-3.97 e-paper board.
   image is provided, a blank one is embedded automatically so the
   build still succeeds.
 
-[Unreleased]: https://github.com/kinggoer2088/moonlight-os/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/kinggoer2088/moonlight-os/releases/tag/v0.1.0
+[Unreleased]: https://github.com/cb8k/moonlight-os/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/cb8k/moonlight-os/releases/tag/v0.1.0

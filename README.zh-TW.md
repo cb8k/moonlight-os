@@ -1,11 +1,11 @@
 # Moonlight OS — ESP32-S3 電子紙開源韌體
 
-[![CI](https://github.com/kinggoer2088/moonlight-os/actions/workflows/ci.yml/badge.svg)](https://github.com/kinggoer2088/moonlight-os/actions/workflows/ci.yml)
+[![CI](https://github.com/cb8k/moonlight-os/actions/workflows/ci.yml/badge.svg)](https://github.com/cb8k/moonlight-os/actions/workflows/ci.yml)
 ![Moonlight OS](assets/social-preview.png)
 
 [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [English](README.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md)
 
-**Moonlight OS 是為微雪 Waveshare ESP32-S3-ePaper-3.97 開發的開源電子紙韌體**，以 Rust 撰寫，具備中文介面、SD 卡電子書閱讀器、休眠屏保圖管理、天氣頁、文字對話頁與語音助理入口。目前版本 interaction-polish-v2，最新發布 [v0.1.0](https://github.com/kinggoer2088/moonlight-os/releases/tag/v0.1.0)。
+**Moonlight OS 是為微雪 Waveshare ESP32-S3-ePaper-3.97 開發的開源電子紙韌體**，以 Rust 撰寫，具備中文介面、SD 卡電子書閱讀器、休眠屏保圖管理、天氣頁、文字對話頁與語音助理入口。目前版本 interaction-polish-v2，最新發布 [v0.1.0](https://github.com/cb8k/moonlight-os/releases/tag/v0.1.0)。
 
 如果你有一塊 ESP32-S3 電子紙開發板，想把它做成一台安靜的中文閱讀器兼桌面資訊螢幕，而不是一塊只會跑 demo 的裸板，Moonlight OS 就是為這個場景寫的：先 clone 下來跑 378 個主機單元測試驗證程式碼，再依建置說明燒錄進裝置。
 
@@ -31,7 +31,7 @@
 ### 先跑測試（不需要硬體）
 
 ```bash
-git clone https://github.com/kinggoer2088/moonlight-os.git
+git clone https://github.com/cb8k/moonlight-os.git
 cd moonlight-os/firmware
 bash ./scripts/test-host.sh
 ```

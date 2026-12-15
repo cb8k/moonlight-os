@@ -1,11 +1,11 @@
 # Moonlight OS — ESP32-S3 墨水屏开源固件
 
-[![CI](https://github.com/kinggoer2088/moonlight-os/actions/workflows/ci.yml/badge.svg)](https://github.com/kinggoer2088/moonlight-os/actions/workflows/ci.yml)
+[![CI](https://github.com/cb8k/moonlight-os/actions/workflows/ci.yml/badge.svg)](https://github.com/cb8k/moonlight-os/actions/workflows/ci.yml)
 ![Moonlight OS](assets/social-preview.png)
 
 [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [English](README.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md)
 
-**Moonlight OS 是为微雪 Waveshare ESP32-S3-ePaper-3.97 开发的开源墨水屏固件**，用 Rust 编写，带中文界面、SD 卡电子书阅读器、休眠屏保图管理、天气页、文字对话页和语音助手入口。当前版本 interaction-polish-v2，最新发布 [v0.1.0](https://github.com/kinggoer2088/moonlight-os/releases/tag/v0.1.0)。
+**Moonlight OS 是为微雪 Waveshare ESP32-S3-ePaper-3.97 开发的开源墨水屏固件**，用 Rust 编写，带中文界面、SD 卡电子书阅读器、休眠屏保图管理、天气页、文字对话页和语音助手入口。当前版本 interaction-polish-v2，最新发布 [v0.1.0](https://github.com/cb8k/moonlight-os/releases/tag/v0.1.0)。
 
 如果你有一块 ESP32-S3 墨水屏开发板，想把它做成一台安静的中文阅读器兼桌面信息屏，而不是一块只会刷 demo 的裸板，Moonlight OS 就是为这个场景写的：clone 下来先跑 378 个主机单元测试验证代码，再按构建说明刷进设备。
 
@@ -31,7 +31,7 @@
 ### 先跑测试（不需要硬件）
 
 ```bash
-git clone https://github.com/kinggoer2088/moonlight-os.git
+git clone https://github.com/cb8k/moonlight-os.git
 cd moonlight-os/firmware
 bash ./scripts/test-host.sh
 ```

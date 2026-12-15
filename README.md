@@ -1,11 +1,11 @@
 # Moonlight OS — Open-Source ESP32-S3 E-Paper Firmware
 
-[![CI](https://github.com/kinggoer2088/moonlight-os/actions/workflows/ci.yml/badge.svg)](https://github.com/kinggoer2088/moonlight-os/actions/workflows/ci.yml)
+[![CI](https://github.com/cb8k/moonlight-os/actions/workflows/ci.yml/badge.svg)](https://github.com/cb8k/moonlight-os/actions/workflows/ci.yml)
 ![Moonlight OS](assets/social-preview.png)
 
 [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [English](README.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md)
 
-**Moonlight OS is open-source e-paper firmware for the Waveshare ESP32-S3-ePaper-3.97**, written in Rust, with a Chinese UI, an SD-card e-book reader, sleep-image wallpaper management, a weather page, a text-chat page, and a voice-assistant entry. Current version: interaction-polish-v2; latest release: [v0.1.0](https://github.com/kinggoer2088/moonlight-os/releases/tag/v0.1.0).
+**Moonlight OS is open-source e-paper firmware for the Waveshare ESP32-S3-ePaper-3.97**, written in Rust, with a Chinese UI, an SD-card e-book reader, sleep-image wallpaper management, a weather page, a text-chat page, and a voice-assistant entry. Current version: interaction-polish-v2; latest release: [v0.1.0](https://github.com/cb8k/moonlight-os/releases/tag/v0.1.0).
 
 If you own an ESP32-S3 e-paper board and want a quiet Chinese e-reader and desk info display instead of a bare demo board, this is the firmware built for that job: clone it, run the 378 host unit tests to verify the code, then build and flash it to your device.
 
@@ -31,7 +31,7 @@ If you own an ESP32-S3 e-paper board and want a quiet Chinese e-reader and desk 
 ### Run the tests first (no hardware needed)
 
 ```bash
-git clone https://github.com/kinggoer2088/moonlight-os.git
+git clone https://github.com/cb8k/moonlight-os.git
 cd moonlight-os/firmware
 bash ./scripts/test-host.sh
 ```

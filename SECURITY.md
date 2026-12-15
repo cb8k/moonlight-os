@@ -13,7 +13,7 @@ through this repository:
 
 - Preferred: open a private report via the repository's
   **Security → Report a vulnerability** page on GitHub, if available.
-- Otherwise, open a [GitHub Issue](https://github.com/kinggoer2088/moonlight-os/issues)
+- Otherwise, open a [GitHub Issue](https://github.com/cb8k/moonlight-os/issues)
   describing the problem. Please avoid including credentials, private
   network details, or personal data in a public issue.
 

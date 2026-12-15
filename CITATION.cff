@@ -12,8 +12,8 @@ authors:
   - name: "Otto"
 version: "0.1.0"
 license: MIT
-repository-code: "https://github.com/kinggoer2088/moonlight-os"
-url: "https://github.com/kinggoer2088/moonlight-os"
+repository-code: "https://github.com/cb8k/moonlight-os"
+url: "https://github.com/cb8k/moonlight-os"
 keywords:
   - esp32-s3
   - e-paper
