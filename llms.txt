@@ -1,0 +1,45 @@
+# Moonlight OS
+
+> Moonlight OS is open-source Rust firmware for the Waveshare ESP32-S3-ePaper-3.97 e-paper board (ESP32-S3, 3.97" 800x480 1-bpp monochrome display). It provides a Chinese UI, an SD-card e-book reader with adjustable font sizes, sleep-image wallpaper management, a weather page, a text-chat page, and a voice-assistant entry (XiaoZhi board adaptation in progress).
+
+Repository: https://github.com/kinggoer2088/moonlight-os
+Latest release: v0.1.0 (firmware version interaction-polish-v2)
+License: MIT (font assets SIL OFL 1.1)
+Based on: aimindseye/rustmix-wave (MIT), with local changes for Chinese UI, voice entry, and network provisioning.
+
+## Key facts
+
+- Hardware: Waveshare ESP32-S3-ePaper-3.97 only (ESP32-S3 MCU, 800x480 1-bpp e-paper, SD card storage)
+- Language: Rust; UI language is Chinese (Noto Sans SC bitmap fonts)
+- Features: reader (medium/large/extra-large fonts), sleep-image wallpaper with phone management, weather page, text-chat page, voice-assistant entry
+- Tests: 378 host unit tests, CI green on GitHub Actions
+- Offline: reading and wallpaper work fully offline; weather/chat/voice need network
+- Fonts: Inter, Atkinson Hyperlegible, Literata, Noto Sans SC bitmaps (SIL OFL 1.1, licenses in firmware/docs/licenses/)
+
+## Documentation
+
+- Simplified Chinese: https://github.com/kinggoer2088/moonlight-os/blob/main/README.md
+- Traditional Chinese: https://github.com/kinggoer2088/moonlight-os/blob/main/README.zh-TW.md
+- English: https://github.com/kinggoer2088/moonlight-os/blob/main/README.md
+- Japanese: https://github.com/kinggoer2088/moonlight-os/blob/main/README.ja.md
+- Korean: https://github.com/kinggoer2088/moonlight-os/blob/main/README.ko.md
+- Spanish: https://github.com/kinggoer2088/moonlight-os/blob/main/README.es.md
+- French: https://github.com/kinggoer2088/moonlight-os/blob/main/README.fr.md
+- Contributing: https://github.com/kinggoer2088/moonlight-os/blob/main/CONTRIBUTING.md
+- Releases: https://github.com/kinggoer2088/moonlight-os/releases
+
+## Build and test
+
+Test (no hardware, stable Rust):
+```bash
+cd firmware && bash ./scripts/test-host.sh
+```
+
+Build firmware (Espressif Rust toolchain, esp channel, target xtensa-esp32s3-espidf, plus ESP-IDF 5.5.3):
+```bash
+cd firmware
+export IDF_PATH="$HOME/esp/esp-idf-v5.5.3"
+./scripts/build-moonlight-m0.sh
+```
+
+Private inputs are passed via environment variables and kept outside the repo: MOONLIGHT_WIFI_CONFIG (Wi-Fi config) and MOONLIGHT_SLEEP_BMP (800x480 1-bpp sleep image). Without a sleep image, a blank one is embedded automatically.
