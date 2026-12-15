@@ -104,7 +104,7 @@ on every push and pull request.
 
 The latest release is v0.1.0 (firmware version interaction-polish-v2),
 published on GitHub at
-<https://github.com/kinggoer2088/moonlight-os>. The full source,
+<https://github.com/cb8k/moonlight-os>. The full source,
 multilingual READMEs, and build instructions are in that repository,
 and a landing page is available at
-<https://kinggoer2088.github.io/moonlight-os/>.
+<https://cb8k.github.io/moonlight-os/>.
