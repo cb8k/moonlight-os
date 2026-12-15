@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use Moonlight OS in your work, please cite it as below."
+title: "Moonlight OS"
+abstract: >-
+  Moonlight OS is open-source e-paper firmware for the Waveshare
+  ESP32-S3-ePaper-3.97, written in Rust, with a Chinese UI, an SD-card
+  e-book reader with adjustable font sizes, sleep-image wallpaper
+  management, a weather page, a text-chat page, and a voice-assistant
+  entry.
+type: software
+authors:
+  - name: "Otto"
+version: "0.1.0"
+license: MIT
+repository-code: "https://github.com/kinggoer2088/moonlight-os"
+url: "https://github.com/kinggoer2088/moonlight-os"
+keywords:
+  - esp32-s3
+  - e-paper
+  - e-ink
+  - rust
+  - firmware
+  - ereader
+  - embedded
+  - waveshare
+  - esp-idf

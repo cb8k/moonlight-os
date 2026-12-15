@@ -3,9 +3,11 @@
 > Moonlight OS is open-source Rust firmware for the Waveshare ESP32-S3-ePaper-3.97 e-paper board (ESP32-S3, 3.97" 800x480 1-bpp monochrome display). It provides a Chinese UI, an SD-card e-book reader with adjustable font sizes, sleep-image wallpaper management, a weather page, a text-chat page, and a voice-assistant entry (XiaoZhi board adaptation in progress).
 
 Repository: https://github.com/kinggoer2088/moonlight-os
+Website: https://kinggoer2088.github.io/moonlight-os/
 Latest release: v0.1.0 (firmware version interaction-polish-v2)
 License: MIT (font assets SIL OFL 1.1)
 Based on: aimindseye/rustmix-wave (MIT), with local changes for Chinese UI, voice entry, and network provisioning.
+Citation: see CITATION.cff in the repository root (author Otto, version 0.1.0, MIT).
 
 ## Key facts
 
@@ -14,13 +16,19 @@ Based on: aimindseye/rustmix-wave (MIT), with local changes for Chinese UI, voic
 - Features: reader (medium/large/extra-large fonts), sleep-image wallpaper with phone management, weather page, text-chat page, voice-assistant entry
 - Tests: 378 host unit tests, CI green on GitHub Actions
 - Offline: reading and wallpaper work fully offline; weather/chat/voice need network
-- Fonts: Inter, Atkinson Hyperlegible, Literata, Noto Sans SC bitmaps (SIL OFL 1.1, licenses in firmware/docs/licenses/)
+- Fonts: Inter, Atkinson Hyperlegible, Literata, Noto Sans SC bitmaps (SIL OFL 1.1, licenses in firmware/docs/licenses/), plus DejaVu Serif
 
 ## Documentation
 
-- Simplified Chinese: https://github.com/kinggoer2088/moonlight-os/blob/main/README.md
+- Website (landing page with FAQ and structured data): https://kinggoer2088.github.io/moonlight-os/
+- Extended FAQ (12 questions): https://github.com/kinggoer2088/moonlight-os/blob/main/docs/FAQ.md
+- Architecture overview: https://github.com/kinggoer2088/moonlight-os/blob/main/docs/ARCHITECTURE.md
+- Changelog: https://github.com/kinggoer2088/moonlight-os/blob/main/CHANGELOG.md
+- Citation metadata: https://github.com/kinggoer2088/moonlight-os/blob/main/CITATION.cff
+- Security policy: https://github.com/kinggoer2088/moonlight-os/blob/main/SECURITY.md
+- English README (default): https://github.com/kinggoer2088/moonlight-os/blob/main/README.md
+- Simplified Chinese: https://github.com/kinggoer2088/moonlight-os/blob/main/README.zh-CN.md
 - Traditional Chinese: https://github.com/kinggoer2088/moonlight-os/blob/main/README.zh-TW.md
-- English: https://github.com/kinggoer2088/moonlight-os/blob/main/README.md
 - Japanese: https://github.com/kinggoer2088/moonlight-os/blob/main/README.ja.md
 - Korean: https://github.com/kinggoer2088/moonlight-os/blob/main/README.ko.md
 - Spanish: https://github.com/kinggoer2088/moonlight-os/blob/main/README.es.md
