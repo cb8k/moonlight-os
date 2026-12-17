@@ -82,6 +82,12 @@ Core features — reading and wallpaper — work fully offline; books and images
 **What language is the UI?**
 Chinese, with Noto Sans SC bitmap fonts. Documentation is available in Simplified Chinese, Traditional Chinese, English, Japanese, Korean, Spanish, and French.
 
+## Related projects
+
+- [Moon-Cam](https://github.com/cb8k/moon-cam-demo) — offline film camera for Android with optional AI photo editing; 324-entry prompt library at https://moon.oblivia.cc/prompts
+- [Y8K](https://github.com/cb8k/Y8K) — aesthetic system for AI image generation: 58 visual styles plus a color system; https://y8k.loc.cc
+- [Cekindo](https://cekindo.top) — agent-workflow building for companies going global
+
 ## Contributing
 
 Issues and PRs are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Start with the `good first issue` label.
